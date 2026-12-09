@@ -1,0 +1,623 @@
+--------------------------------------------------------------------------------
+Release 14.7 Trace  (lin64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+/opt/Xilinx/14.7/ISE_DS/ISE/bin/lin64/unwrapped/trce -intstyle ise -v 3 -s 4 -n
+3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf
+-ucf radar_s3e.ucf
+
+Design file:              radar_top.ncd
+Physical constraint file: radar_top.pcf
+Device,package,speed:     xc3s500e,fg320,-4 (PRODUCTION 1.27 2013-10-13)
+Report level:             verbose report
+
+Environment Variable      Effect 
+--------------------      ------ 
+NONE                      No environment variables were set
+--------------------------------------------------------------------------------
+
+INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612).
+INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths 
+   option. All paths that are not constrained will be reported in the 
+   unconstrained paths section(s) of the report.
+INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on 
+   a 50 Ohm transmission line loading model.  For the details of this model, 
+   and for more information on accounting for different loading conditions, 
+   please see the device datasheet.
+INFO:Timing:3390 - This architecture does not support a default System Jitter 
+   value, please add SYSTEM_JITTER constraint to the UCF to modify the Clock 
+   Uncertainty calculation.
+INFO:Timing:3389 - This architecture does not support 'Discrete Jitter' and 
+   'Phase Error' calculations, these terms will be zero in the Clock 
+   Uncertainty calculation.  Please make appropriate modification to 
+   SYSTEM_JITTER to account for the unsupported Discrete Jitter and Phase 
+   Error.
+
+================================================================================
+Timing constraint: NET "clk_50_BUFGP/IBUFG" PERIOD = 20 ns HIGH 40%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 101662 paths analyzed, 2626 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is  17.914ns.
+--------------------------------------------------------------------------------
+
+Paths for end point u_plot/Mmult_prod_x_mult0001 (MULT18X18_X1Y4.A15), 1049 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     2.086ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.914ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y24.G4      net (fanout=19)       2.012   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y24.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00026_f5
+                                                       u_plot/Mrom_prod_x_mux00026_f5_F
+                                                       u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.F4      net (fanout=1)        0.343   u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.COUT    Topcyf                1.162   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_not0000<6>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A15   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.914ns (9.485ns logic, 8.429ns route)
+                                                       (52.9% logic, 47.1% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.089ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.911ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y24.F4      net (fanout=19)       2.009   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y24.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00026_f5
+                                                       u_plot/Mrom_prod_x_mux00026_f5_G
+                                                       u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.F4      net (fanout=1)        0.343   u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.COUT    Topcyf                1.162   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_not0000<6>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A15   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.911ns (9.485ns logic, 8.426ns route)
+                                                       (53.0% logic, 47.0% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.093ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.907ns (Levels of Logic = 7)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y25.G4      net (fanout=19)       2.012   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y25.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00025_f5
+                                                       u_plot/Mrom_prod_x_mux00025_f5_F
+                                                       u_plot/Mrom_prod_x_mux00025_f5
+    SLICE_X53Y24.G3      net (fanout=1)        0.379   u_plot/Mrom_prod_x_mux00025_f5
+    SLICE_X53Y24.COUT    Topcyg                1.001   u_plot/cos_q_sub0000<4>
+                                                       u_plot/Madd_cos_q_not0000<5>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<5>
+    SLICE_X53Y25.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<5>
+    SLICE_X53Y25.COUT    Tbyp                  0.118   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A15   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.907ns (9.442ns logic, 8.465ns route)
+                                                       (52.7% logic, 47.3% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_plot/Mmult_prod_x_mult0001 (MULT18X18_X1Y4.A16), 1049 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     2.086ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.914ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y24.G4      net (fanout=19)       2.012   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y24.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00026_f5
+                                                       u_plot/Mrom_prod_x_mux00026_f5_F
+                                                       u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.F4      net (fanout=1)        0.343   u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.COUT    Topcyf                1.162   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_not0000<6>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A16   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.914ns (9.485ns logic, 8.429ns route)
+                                                       (52.9% logic, 47.1% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.089ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.911ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y24.F4      net (fanout=19)       2.009   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y24.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00026_f5
+                                                       u_plot/Mrom_prod_x_mux00026_f5_G
+                                                       u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.F4      net (fanout=1)        0.343   u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.COUT    Topcyf                1.162   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_not0000<6>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A16   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.911ns (9.485ns logic, 8.426ns route)
+                                                       (53.0% logic, 47.0% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.093ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.907ns (Levels of Logic = 7)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y25.G4      net (fanout=19)       2.012   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y25.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00025_f5
+                                                       u_plot/Mrom_prod_x_mux00025_f5_F
+                                                       u_plot/Mrom_prod_x_mux00025_f5
+    SLICE_X53Y24.G3      net (fanout=1)        0.379   u_plot/Mrom_prod_x_mux00025_f5
+    SLICE_X53Y24.COUT    Topcyg                1.001   u_plot/cos_q_sub0000<4>
+                                                       u_plot/Madd_cos_q_not0000<5>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<5>
+    SLICE_X53Y25.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<5>
+    SLICE_X53Y25.COUT    Tbyp                  0.118   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A16   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.907ns (9.442ns logic, 8.465ns route)
+                                                       (52.7% logic, 47.3% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_plot/Mmult_prod_x_mult0001 (MULT18X18_X1Y4.A17), 1049 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     2.086ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.914ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y24.G4      net (fanout=19)       2.012   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y24.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00026_f5
+                                                       u_plot/Mrom_prod_x_mux00026_f5_F
+                                                       u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.F4      net (fanout=1)        0.343   u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.COUT    Topcyf                1.162   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_not0000<6>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A17   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.914ns (9.485ns logic, 8.429ns route)
+                                                       (52.9% logic, 47.1% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.089ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.911ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y24.F4      net (fanout=19)       2.009   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y24.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00026_f5
+                                                       u_plot/Mrom_prod_x_mux00026_f5_G
+                                                       u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.F4      net (fanout=1)        0.343   u_plot/Mrom_prod_x_mux00026_f5
+    SLICE_X53Y25.COUT    Topcyf                1.162   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_not0000<6>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A17   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.911ns (9.485ns logic, 8.426ns route)
+                                                       (53.0% logic, 47.0% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.093ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_plot/a_i_0 (FF)
+  Destination:          u_plot/Mmult_prod_x_mult0001 (MULT)
+  Requirement:          20.000ns
+  Data Path Delay:      17.907ns (Levels of Logic = 7)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 0.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X47Y32.YQ      Tcko                  0.587   u_plot/a_i<1>
+                                                       u_plot/a_i_0
+    SLICE_X54Y16.G3      net (fanout=81)       2.889   u_plot/a_i<0>
+    SLICE_X54Y16.Y       Tilo                  0.759   N143
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1_SW0
+    SLICE_X54Y18.BX      net (fanout=1)        0.440   N226
+    SLICE_X54Y18.X       Tbxx                  0.806   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+                                                       u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<3>1
+    SLICE_X51Y25.G4      net (fanout=19)       2.012   u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<3>
+    SLICE_X51Y25.X       Tif5x                 1.025   u_plot/Mrom_prod_x_mux00025_f5
+                                                       u_plot/Mrom_prod_x_mux00025_f5_F
+                                                       u_plot/Mrom_prod_x_mux00025_f5
+    SLICE_X53Y24.G3      net (fanout=1)        0.379   u_plot/Mrom_prod_x_mux00025_f5
+    SLICE_X53Y24.COUT    Topcyg                1.001   u_plot/cos_q_sub0000<4>
+                                                       u_plot/Madd_cos_q_not0000<5>1
+                                                       u_plot/Madd_cos_q_sub0000_cy<5>
+    SLICE_X53Y25.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<5>
+    SLICE_X53Y25.COUT    Tbyp                  0.118   u_plot/cos_q_sub0000<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<6>
+                                                       u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.CIN     net (fanout=1)        0.000   u_plot/Madd_cos_q_sub0000_cy<7>
+    SLICE_X53Y26.X       Tcinx                 0.462   u_plot/cos_q_sub0000<8>
+                                                       u_plot/Madd_cos_q_sub0000_xor<8>
+    SLICE_X53Y27.F2      net (fanout=2)        0.116   u_plot/cos_q_sub0000<8>
+    SLICE_X53Y27.X       Tilo                  0.704   u_plot/cos_q_1_cos_q<9>
+                                                       u_plot/cos_q_1_cos_q<9>1
+    MULT18X18_X1Y4.A17   net (fanout=9)        2.629   u_plot/cos_q_1_cos_q<9>
+    MULT18X18_X1Y4.CLK   Tmsdck_P              3.980   u_plot/Mmult_prod_x_mult0001
+                                                       u_plot/Mmult_prod_x_mult0001
+    -------------------------------------------------  ---------------------------
+    Total                                     17.907ns (9.442ns logic, 8.465ns route)
+                                                       (52.7% logic, 47.3% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: NET "clk_50_BUFGP/IBUFG" PERIOD = 20 ns HIGH 40%;
+--------------------------------------------------------------------------------
+
+Paths for end point u_video/Mshreg_cx3_5/SRL16E (SLICE_X30Y39.BX), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.690ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               u_video/cx1_5 (FF)
+  Destination:          u_video/Mshreg_cx3_5/SRL16E (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.692ns (Levels of Logic = 1)
+  Clock Path Skew:      0.002ns (0.050 - 0.048)
+  Source Clock:         clk_50_BUFGP rising at 20.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: u_video/cx1_5 to u_video/Mshreg_cx3_5/SRL16E
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X28Y38.XQ      Tcko                  0.474   u_video/cx1<5>
+                                                       u_video/cx1_5
+    SLICE_X30Y39.BX      net (fanout=2)        0.367   u_video/cx1<5>
+    SLICE_X30Y39.CLK     Tdh         (-Th)     0.149   u_video/cx3<5>
+                                                       u_video/Mshreg_cx3_5/SRL16E
+    -------------------------------------------------  ---------------------------
+    Total                                      0.692ns (0.325ns logic, 0.367ns route)
+                                                       (47.0% logic, 53.0% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_video/Mshreg_cx3_7/SRL16E (SLICE_X32Y39.BX), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.750ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               u_video/cx1_7 (FF)
+  Destination:          u_video/Mshreg_cx3_7/SRL16E (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.750ns (Levels of Logic = 1)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 20.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: u_video/cx1_7 to u_video/Mshreg_cx3_7/SRL16E
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X35Y39.XQ      Tcko                  0.473   u_video/cx1<7>
+                                                       u_video/cx1_7
+    SLICE_X32Y39.BX      net (fanout=4)        0.426   u_video/cx1<7>
+    SLICE_X32Y39.CLK     Tdh         (-Th)     0.149   u_video/cx3<7>
+                                                       u_video/Mshreg_cx3_7/SRL16E
+    -------------------------------------------------  ---------------------------
+    Total                                      0.750ns (0.324ns logic, 0.426ns route)
+                                                       (43.2% logic, 56.8% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_video/Mshreg_cx3_6/SRL16E (SLICE_X32Y39.BY), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.764ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               u_video/cx1_6 (FF)
+  Destination:          u_video/Mshreg_cx3_6/SRL16E (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.764ns (Levels of Logic = 1)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_50_BUFGP rising at 20.000ns
+  Destination Clock:    clk_50_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: u_video/cx1_6 to u_video/Mshreg_cx3_6/SRL16E
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X35Y39.YQ      Tcko                  0.470   u_video/cx1<7>
+                                                       u_video/cx1_6
+    SLICE_X32Y39.BY      net (fanout=4)        0.421   u_video/cx1<6>
+    SLICE_X32Y39.CLK     Tdh         (-Th)     0.127   u_video/cx3<7>
+                                                       u_video/Mshreg_cx3_6/SRL16E
+    -------------------------------------------------  ---------------------------
+    Total                                      0.764ns (0.343ns logic, 0.421ns route)
+                                                       (44.9% logic, 55.1% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: NET "clk_50_BUFGP/IBUFG" PERIOD = 20 ns HIGH 40%;
+--------------------------------------------------------------------------------
+Slack: 14.793ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 20.000ns
+  High pulse: 8.000ns
+  High pulse limit: 2.083ns (Tmspwh_P)
+  Physical resource: u_video/Mmult_dxs2_mult0000/CLK
+  Logical resource: u_video/Mmult_dxs2_mult0000/CLK
+  Location pin: MULT18X18_X0Y5.CLK
+  Clock network: clk_50_BUFGP
+--------------------------------------------------------------------------------
+Slack: 14.793ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 20.000ns
+  High pulse: 8.000ns
+  High pulse limit: 2.083ns (Tmspwh_A)
+  Physical resource: u_video/u_bcd_ang/Mmult_h1_mult0000/CLK
+  Logical resource: u_video/u_bcd_ang/Mmult_h1_mult0000/CLK
+  Location pin: MULT18X18_X1Y8.CLK
+  Clock network: clk_50_BUFGP
+--------------------------------------------------------------------------------
+Slack: 14.793ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 20.000ns
+  High pulse: 8.000ns
+  High pulse limit: 2.083ns (Tmspwh_P)
+  Physical resource: u_video/Mmult_dys2_mult0000/CLK
+  Logical resource: u_video/Mmult_dys2_mult0000/CLK
+  Location pin: MULT18X18_X0Y7.CLK
+  Clock network: clk_50_BUFGP
+--------------------------------------------------------------------------------
+
+
+All constraints were met.
+
+
+Data Sheet report:
+-----------------
+All values displayed in nanoseconds (ns)
+
+Clock to Setup on destination clock clk_50
+---------------+---------+---------+---------+---------+
+               | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+---------------+---------+---------+---------+---------+
+clk_50         |   17.914|         |         |         |
+---------------+---------+---------+---------+---------+
+
+
+Timing summary:
+---------------
+
+Timing errors: 0  Score: 0  (Setup/Max: 0, Hold: 0)
+
+Constraints cover 101662 paths, 0 nets, and 7630 connections
+
+Design statistics:
+   Minimum period:  17.914ns{1}   (Maximum frequency:  55.822MHz)
+
+
+------------------------------------Footnotes-----------------------------------
+1)  The minimum period statistic assumes all single cycle delays.
+
+Analysis completed Fri Dec  4 03:52:08 2026 
+--------------------------------------------------------------------------------
+
+Trace Settings:
+-------------------------
+Trace Settings 
+
+Peak Memory Usage: 377 MB
+
+
+

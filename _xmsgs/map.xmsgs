@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IMPORTANT: This is an internal file that has been generated
+     by the Xilinx ISE software.  Any direct editing or
+     changes made to this file may result in unpredictable
+     behavior or data corruption.  It is strongly advised that
+     users do not edit the contents of this file. -->
+<messages>
+<msg type="info" file="LIT" num="243" delta="old" >Logical network <arg fmt="%s" index="1">sw&lt;2&gt;_IBUF</arg> has no load.
+</msg>
+
+<msg type="info" file="MapLib" num="562" delta="old" >No environment variables are currently set.
+</msg>
+
+<msg type="info" file="MapLib" num="159" delta="old" >Net Timing constraints on signal <arg fmt="%s" index="1">clk_50</arg> are pushed forward through input buffer.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">Mrom_sin_tab_lookup_mux000031</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">Mrom_sin_tab_lookup_mux00003_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00025</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00025_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00015</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00017_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00005</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00006_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00035</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00035_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">Mrom_sin_tab_lookup_mux000131</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">Mrom_sin_tab_lookup_mux00014_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00015</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00015_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00035</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00036_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00015</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00017_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">Mrom_sin_tab_lookup_mux000031</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">Mrom_sin_tab_lookup_mux00004_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00025</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00026_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00005</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00007_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00015</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00015_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00045</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00047_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00035</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00036_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">Mrom_sin_tab_lookup_mux000131</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">Mrom_sin_tab_lookup_mux00015_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00015</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00016_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00005</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00005_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00035</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00037_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">Mrom_sin_tab_lookup_mux000131</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">Mrom_sin_tab_lookup_mux00013_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">Mrom_sin_tab_lookup_mux000031</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">Mrom_sin_tab_lookup_mux00005_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00035</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00035_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_video/Mrom_a222x2_mux00025</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_video/Mrom_a222x2_mux00027_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00015</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00016_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="Pack" num="266" delta="new" >The function generator <arg fmt="%s" index="1">u_plot/Mrom_prod_x_mux00035</arg> failed to merge with F5 multiplexer <arg fmt="%s" index="2">u_plot/Mrom_prod_x_mux00037_f6/MUXF5.I1</arg>.  <arg fmt="%z" index="3">There is a conflict for the GYMUX.</arg>  The design will exhibit suboptimal timing.
+</msg>
+
+<msg type="warning" file="PhysDesignRules" num="367" delta="old" >The signal &lt;<arg fmt="%s" index="1">sw&lt;2&gt;_IBUF</arg>&gt; is incomplete. The signal does not drive any load pins in the design.
+</msg>
+
+</messages>
+

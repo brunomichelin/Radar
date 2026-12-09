@@ -1,0 +1,1465 @@
+Release 14.7 - xst P.20131013 (lin64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+--> 
+Parameter TMPDIR set to xst/projnav.tmp
+
+
+Total REAL time to Xst completion: 1.00 secs
+Total CPU time to Xst completion: 0.03 secs
+ 
+--> 
+Parameter xsthdpdir set to xst
+
+
+Total REAL time to Xst completion: 1.00 secs
+Total CPU time to Xst completion: 0.03 secs
+ 
+--> 
+Reading design: radar_top.prj
+
+TABLE OF CONTENTS
+  1) Synthesis Options Summary
+  2) HDL Compilation
+  3) Design Hierarchy Analysis
+  4) HDL Analysis
+  5) HDL Synthesis
+     5.1) HDL Synthesis Report
+  6) Advanced HDL Synthesis
+     6.1) Advanced HDL Synthesis Report
+  7) Low Level Synthesis
+  8) Partition Report
+  9) Final Report
+	9.1) Device utilization summary
+	9.2) Partition Resource Summary
+	9.3) TIMING REPORT
+
+
+=========================================================================
+*                      Synthesis Options Summary                        *
+=========================================================================
+---- Source Parameters
+Input File Name                    : "radar_top.prj"
+Input Format                       : mixed
+Ignore Synthesis Constraint File   : NO
+
+---- Target Parameters
+Output File Name                   : "radar_top"
+Output Format                      : NGC
+Target Device                      : xc3s500e-4-fg320
+
+---- Source Options
+Top Module Name                    : radar_top
+Automatic FSM Extraction           : YES
+FSM Encoding Algorithm             : Auto
+Safe Implementation                : No
+FSM Style                          : LUT
+RAM Extraction                     : Yes
+RAM Style                          : Auto
+ROM Extraction                     : Yes
+Mux Style                          : Auto
+Decoder Extraction                 : YES
+Priority Encoder Extraction        : Yes
+Shift Register Extraction          : YES
+Logical Shifter Extraction         : YES
+XOR Collapsing                     : YES
+ROM Style                          : Auto
+Mux Extraction                     : Yes
+Resource Sharing                   : YES
+Asynchronous To Synchronous        : NO
+Multiplier Style                   : Auto
+Automatic Register Balancing       : No
+
+---- Target Options
+Add IO Buffers                     : YES
+Global Maximum Fanout              : 100000
+Add Generic Clock Buffer(BUFG)     : 24
+Register Duplication               : YES
+Slice Packing                      : YES
+Optimize Instantiated Primitives   : NO
+Use Clock Enable                   : Yes
+Use Synchronous Set                : Yes
+Use Synchronous Reset              : Yes
+Pack IO Registers into IOBs        : Auto
+Equivalent register Removal        : YES
+
+---- General Options
+Optimization Goal                  : Speed
+Optimization Effort                : 1
+Keep Hierarchy                     : No
+Netlist Hierarchy                  : As_Optimized
+RTL Output                         : Yes
+Global Optimization                : AllClockNets
+Read Cores                         : YES
+Write Timing Constraints           : NO
+Cross Clock Analysis               : NO
+Hierarchy Separator                : /
+Bus Delimiter                      : <>
+Case Specifier                     : Maintain
+Slice Utilization Ratio            : 100
+BRAM Utilization Ratio             : 100
+Verilog 2001                       : YES
+Auto BRAM Packing                  : NO
+Slice Utilization Ratio Delta      : 5
+
+=========================================================================
+
+
+=========================================================================
+*                          HDL Compilation                              *
+=========================================================================
+Compiling verilog file "bin2bcd.v" in library work
+Compiling verilog file "vga_timing.v" in library work
+Module <bin2bcd> compiled
+Compiling verilog file "target_ram.v" in library work
+Compiling verilog include file "radar_pkg.vh"
+Module <vga_timing> compiled
+Compiling verilog file "target_plot.v" in library work
+Module <target_ram> compiled
+Compiling verilog include file "radar_pkg.vh"
+Compiling verilog include file "radar_funcs.vh"
+Compiling verilog file "servo_pwm.v" in library work
+Module <target_plot> compiled
+Compiling verilog file "radar_video.v" in library work
+Module <servo_pwm> compiled
+Compiling verilog include file "radar_pkg.vh"
+Compiling verilog include file "radar_funcs.vh"
+Compiling verilog file "radar_ctrl.v" in library work
+Module <radar_video> compiled
+Compiling verilog file "radar_top.v" in library work
+Module <radar_ctrl> compiled
+Compiling verilog include file "radar_pkg.vh"
+Compiling verilog include file "radar_funcs.vh"
+Module <radar_top> compiled
+No errors in compilation
+Analysis of file <"radar_top.prj"> succeeded.
+ 
+
+=========================================================================
+*                     Design Hierarchy Analysis                         *
+=========================================================================
+Analyzing hierarchy for module <radar_top> in library <work>.
+
+Analyzing hierarchy for module <servo_pwm> in library <work> with parameters.
+	CLK_HZ = 50000000
+	CLK_PER_US = 50
+	MAX_US = 2400
+	MIN_CLKS = 27200
+	MIN_US = 544
+	PERIOD_CLKS = 1000000
+	STEP_CLKS = 1031
+
+Analyzing hierarchy for module <radar_ctrl> in library <work> with parameters.
+	CLK_MHZ = 50
+	MAX_RANGE_CM = 150
+	SETTLE_US = 35000
+	S_MEASURE = "100"
+	S_REPORT = "101"
+	S_SETTLE = "001"
+	S_TRIG = "010"
+	S_WAIT_ECHO = "011"
+	S_WAIT_FRAME = "000"
+	T_MAX = "1111111111111111"
+
+Analyzing hierarchy for module <target_plot> in library <work> with parameters.
+	P_RAM_COLS = "0000000101000000"
+	S_CALC1 = "010"
+	S_CALC2 = "011"
+	S_CALC3 = "100"
+	S_CLEAR = "110"
+	S_DRAW = "101"
+	S_ERASE = "001"
+	S_IDLE = "000"
+
+Analyzing hierarchy for module <target_ram> in library <work>.
+
+Analyzing hierarchy for module <vga_timing> in library <work>.
+
+Analyzing hierarchy for module <radar_video> in library <work> with parameters.
+	ANG_X0 = 270
+	DIG_Y = 8
+	DIST_X0 = 12
+	LAT_W = 176
+	P_CX0 = "0010100000"
+	P_CY0 = "0011001101"
+	R2_MAX = 22500
+
+Analyzing hierarchy for module <bin2bcd> in library <work>.
+
+
+=========================================================================
+*                            HDL Analysis                               *
+=========================================================================
+Analyzing top module <radar_top>.
+	Calling function <sin_q>.
+	Calling function <sin_tab_lookup>.
+	Calling function <sin_tab_lookup>.
+Module <radar_top> is correct for synthesis.
+ 
+Analyzing module <servo_pwm> in library <work>.
+	CLK_HZ = 50000000
+	CLK_PER_US = 50
+	MAX_US = 2400
+	MIN_CLKS = 27200
+	MIN_US = 544
+	PERIOD_CLKS = 1000000
+	STEP_CLKS = 1031
+Module <servo_pwm> is correct for synthesis.
+ 
+Analyzing module <radar_ctrl> in library <work>.
+	CLK_MHZ = 50
+	MAX_RANGE_CM = 150
+	SETTLE_US = 35000
+	S_MEASURE = 3'b100
+	S_REPORT = 3'b101
+	S_SETTLE = 3'b001
+	S_TRIG = 3'b010
+	S_WAIT_ECHO = 3'b011
+	S_WAIT_FRAME = 3'b000
+	T_MAX = 16'b1111111111111111
+Module <radar_ctrl> is correct for synthesis.
+ 
+Analyzing module <target_plot> in library <work>.
+	P_RAM_COLS = 16'b0000000101000000
+	S_CALC1 = 3'b010
+	S_CALC2 = 3'b011
+	S_CALC3 = 3'b100
+	S_CLEAR = 3'b110
+	S_DRAW = 3'b101
+	S_ERASE = 3'b001
+	S_IDLE = 3'b000
+	Calling function <blob_off>.
+	Calling function <cos_q>.
+	Calling function <sin_tab_lookup>.
+	Calling function <sin_tab_lookup>.
+	Calling function <sin_q>.
+	Calling function <sin_tab_lookup>.
+	Calling function <sin_tab_lookup>.
+	Calling function <blob_off>.
+Module <target_plot> is correct for synthesis.
+ 
+Analyzing module <target_ram> in library <work>.
+Module <target_ram> is correct for synthesis.
+ 
+    Set property "ram_style = block" for signal <ram>.
+Analyzing module <vga_timing> in library <work>.
+Module <vga_timing> is correct for synthesis.
+ 
+Analyzing module <radar_video> in library <work>.
+	ANG_X0 = 270
+	DIG_Y = 8
+	DIST_X0 = 12
+	LAT_W = 176
+	P_CX0 = 10'sb0010100000
+	P_CY0 = 10'sb0011001101
+	R2_MAX = 22500
+	Calling function <sin_q>.
+	Calling function <sin_tab_lookup>.
+	Calling function <sin_tab_lookup>.
+	Calling function <cos_q>.
+	Calling function <sin_tab_lookup>.
+	Calling function <sin_tab_lookup>.
+	Calling function <digit_hit>.
+	Calling function <digit_px>.
+	Calling function <seg_pattern>.
+	Calling function <digit_hit>.
+	Calling function <digit_px>.
+	Calling function <seg_pattern>.
+	Calling function <digit_hit>.
+	Calling function <digit_px>.
+	Calling function <seg_pattern>.
+	Calling function <digit_hit>.
+	Calling function <digit_px>.
+	Calling function <seg_pattern>.
+	Calling function <digit_hit>.
+	Calling function <digit_px>.
+	Calling function <seg_pattern>.
+	Calling function <digit_hit>.
+	Calling function <digit_px>.
+	Calling function <seg_pattern>.
+Module <radar_video> is correct for synthesis.
+ 
+Analyzing module <bin2bcd> in library <work>.
+Module <bin2bcd> is correct for synthesis.
+ 
+
+=========================================================================
+*                           HDL Synthesis                               *
+=========================================================================
+
+Performing bidirectional port resolution...
+
+Synthesizing Unit <servo_pwm>.
+    Related source file is "servo_pwm.v".
+    Found 20-bit up counter for signal <cnt>.
+    Found 1-bit register for signal <pwm_r>.
+    Found 20-bit comparator greatequal for signal <pwm_r$cmp_ge0000> created at line 40.
+    Found 1-bit register for signal <tick_r>.
+    Found 18-bit register for signal <width>.
+    Found 18-bit adder for signal <width$add0000> created at line 36.
+    Found 7x11-bit multiplier for signal <width$mult0000> created at line 36.
+    Summary:
+	inferred   1 Counter(s).
+	inferred  20 D-type flip-flop(s).
+	inferred   1 Adder/Subtractor(s).
+	inferred   1 Multiplier(s).
+	inferred   1 Comparator(s).
+Unit <servo_pwm> synthesized.
+
+
+Synthesizing Unit <radar_ctrl>.
+    Related source file is "radar_ctrl.v".
+    Found finite state machine <FSM_0> for signal <state>.
+    -----------------------------------------------------------------------
+    | States             | 6                                              |
+    | Transitions        | 15                                             |
+    | Inputs             | 7                                              |
+    | Outputs            | 8                                              |
+    | Clock              | clk                       (rising_edge)        |
+    | Reset              | rst                       (positive)           |
+    | Reset type         | synchronous                                    |
+    | Reset State        | 000                                            |
+    | Power Up State     | 000                                            |
+    | Encoding           | automatic                                      |
+    | Implementation     | LUT                                            |
+    -----------------------------------------------------------------------
+    Found 7-bit register for signal <angle_r>.
+    Found 7-bit addsub for signal <angle_r$share0000>.
+    Found 8-bit register for signal <cm_cnt>.
+    Found 8-bit adder for signal <cm_cnt$addsub0000> created at line 130.
+    Found 1-bit register for signal <echo_ok>.
+    Found 7-bit register for signal <mang_r>.
+    Found 16-bit comparator less for signal <mang_r$cmp_lt0000> created at line 93.
+    Found 16-bit comparator less for signal <mang_r$cmp_lt0001> created at line 93.
+    Found 8-bit register for signal <mdist_r>.
+    Found 1-bit register for signal <mhit_r>.
+    Found 8-bit comparator greatequal for signal <mhit_r$cmp_ge0000> created at line 140.
+    Found 8-bit comparator lessequal for signal <mhit_r$cmp_le0000> created at line 140.
+    Found 16-bit comparator greatequal for signal <state$cmp_ge0000> created at line 93.
+    Found 16-bit comparator greatequal for signal <state$cmp_ge0001> created at line 93.
+    Found 16-bit comparator greatequal for signal <state$cmp_ge0002> created at line 102.
+    Found 16-bit comparator greatequal for signal <state$cmp_ge0003> created at line 114.
+    Found 8-bit comparator greatequal for signal <state$cmp_ge0004> created at line 124.
+    Found 6-bit register for signal <sub_us>.
+    Found 6-bit adder for signal <sub_us$addsub0000> created at line 132.
+    Found 16-bit register for signal <t_us>.
+    Found 16-bit adder for signal <t_us$share0000> created at line 67.
+    Found 1-bit register for signal <trig_r>.
+    Found 1-bit register for signal <up_r>.
+    Found 6-bit up counter for signal <us_div>.
+    Found 1-bit register for signal <us_tick>.
+    Found 1-bit register for signal <valid_r>.
+    Summary:
+	inferred   1 Finite State Machine(s).
+	inferred   1 Counter(s).
+	inferred  58 D-type flip-flop(s).
+	inferred   4 Adder/Subtractor(s).
+	inferred   9 Comparator(s).
+Unit <radar_ctrl> synthesized.
+
+
+Synthesizing Unit <target_plot>.
+    Related source file is "target_plot.v".
+    Found 91x16-bit single-port RAM <Mram_prev_addr> for signal <prev_addr>.
+    Found finite state machine <FSM_1> for signal <state>.
+    -----------------------------------------------------------------------
+    | States             | 7                                              |
+    | Transitions        | 12                                             |
+    | Inputs             | 4                                              |
+    | Outputs            | 8                                              |
+    | Clock              | clk                       (rising_edge)        |
+    | Reset              | clear                     (positive)           |
+    | Reset type         | synchronous                                    |
+    | Reset State        | 110                                            |
+    | Power Up State     | 110                                            |
+    | Encoding           | automatic                                      |
+    | Implementation     | LUT                                            |
+    -----------------------------------------------------------------------
+WARNING:Xst:643 - "target_plot.v" line 110: The result of a 8x9-bit multiplication is partially used. Only the 16 least significant bits are used. If you are doing this on purpose, you may safely ignore this warning. Otherwise, make sure you are not losing information, leading to unexpected circuit behavior.
+WARNING:Xst:643 - "target_plot.v" line 99: The result of a 9x9-bit multiplication is partially used. Only the 17 least significant bits are used. If you are doing this on purpose, you may safely ignore this warning. Otherwise, make sure you are not losing information, leading to unexpected circuit behavior.
+WARNING:Xst:643 - "target_plot.v" line 98: The result of a 10x9-bit multiplication is partially used. Only the 17 least significant bits are used. If you are doing this on purpose, you may safely ignore this warning. Otherwise, make sure you are not losing information, leading to unexpected circuit behavior.
+    Found 4x32-bit ROM for signal <k$rom0000>.
+    Found 64x9-bit ROM for signal <prod_x$mux0000>.
+    Found 64x9-bit ROM for signal <prod_x$mux0001>.
+    Found 64x9-bit ROM for signal <prod_x$mux0002>.
+    Found 64x9-bit ROM for signal <prod_x$mux0003>.
+    Found 7-bit register for signal <a_i>.
+    Found 16-bit register for signal <addr_r>.
+    Found 16-bit adder for signal <addr_r$add0000> created at line 110.
+    Found 8x9-bit multiplier for signal <addr_r$mult0001> created at line 110.
+    Found 16-bit up counter for signal <clr_cnt>.
+    Found 9-bit adder for signal <cos_q$sub0000> created at line 46.
+    Found 8-bit register for signal <d_i>.
+    Found 1-bit register for signal <hit_r>.
+    Found 2-bit register for signal <k>.
+    Found 2-bit adder for signal <k$addsub0000>.
+    Found 91-bit register for signal <prev_valid>.
+    Found 17-bit register for signal <prod_x>.
+    Found 33-bit comparator greater for signal <prod_x$cmp_gt0000> created at line 42.
+    Found 33-bit comparator lessequal for signal <prod_x$cmp_le0000> created at line 31.
+    Found 10x9-bit multiplier for signal <prod_x$mult0001> created at line 98.
+    Found 17-bit register for signal <prod_y>.
+    Found 9x9-bit multiplier for signal <prod_y$mult0001> created at line 99.
+    Found 16-bit register for signal <waddr_r>.
+    Found 16-bit adder for signal <waddr_r$share0000> created at line 67.
+    Found 1-bit register for signal <wdata_r>.
+    Found 1-bit register for signal <we_r>.
+    Found 9-bit register for signal <x_r>.
+    Found 19-bit adder for signal <x_r$add0000> created at line 104.
+    Found 18-bit adder for signal <x_r$add0001> created at line 104.
+    Found 9-bit adder for signal <x_r$addsub0000> created at line 104.
+    Found 9-bit subtractor for signal <x_r$sub0000> created at line 104.
+    Found 8-bit register for signal <y_r>.
+    Found 17-bit adder for signal <y_r$add0000> created at line 105.
+    Summary:
+	inferred   1 Finite State Machine(s).
+	inferred   1 RAM(s).
+	inferred   5 ROM(s).
+	inferred   1 Counter(s).
+	inferred 194 D-type flip-flop(s).
+	inferred  12 Adder/Subtractor(s).
+	inferred   3 Multiplier(s).
+	inferred   2 Comparator(s).
+	inferred   1 Multiplexer(s).
+Unit <target_plot> synthesized.
+
+
+Synthesizing Unit <target_ram>.
+    Related source file is "target_ram.v".
+    Found 48640x1-bit dual-port RAM <Mram_ram> for signal <ram>.
+    Found 1-bit register for signal <rdata>.
+    Summary:
+	inferred   1 RAM(s).
+	inferred   1 D-type flip-flop(s).
+Unit <target_ram> synthesized.
+
+
+Synthesizing Unit <vga_timing>.
+    Related source file is "vga_timing.v".
+    Found 10-bit up counter for signal <x>.
+    Found 10-bit up counter for signal <y>.
+    Found 10-bit comparator less for signal <active$cmp_lt0000> created at line 27.
+    Found 10-bit comparator less for signal <active$cmp_lt0001> created at line 27.
+    Found 10-bit comparator greatequal for signal <hs_n$cmp_ge0000> created at line 28.
+    Found 10-bit comparator less for signal <hs_n$cmp_lt0000> created at line 28.
+    Found 1-bit register for signal <px_en>.
+    Found 10-bit comparator greatequal for signal <vs_n$cmp_ge0000> created at line 29.
+    Found 10-bit comparator less for signal <vs_n$cmp_lt0000> created at line 29.
+    Summary:
+	inferred   2 Counter(s).
+	inferred   1 D-type flip-flop(s).
+	inferred   6 Comparator(s).
+Unit <vga_timing> synthesized.
+
+
+Synthesizing Unit <bin2bcd>.
+    Related source file is "bin2bcd.v".
+WARNING:Xst:646 - Signal <r3<6:4>> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <d1<7>> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+    Found 4-bit register for signal <tens>.
+    Found 4-bit register for signal <units>.
+    Found 4-bit register for signal <hundreds>.
+    Found 8-bit register for signal <d1>.
+    Found 2-bit register for signal <h1>.
+    Found 8x6-bit multiplier for signal <h1$mult0000> created at line 22.
+    Found 2-bit register for signal <h2>.
+    Found 2-bit register for signal <h3>.
+    Found 7-bit register for signal <r2>.
+    Found 2x7-bit multiplier for signal <r2$mult0000> created at line 25.
+    Found 7-bit subtractor for signal <r2$sub0000> created at line 25.
+    Found 7-bit register for signal <r3>.
+    Found 4-bit register for signal <t3>.
+    Found 7x8-bit multiplier for signal <t3$mult0000> created at line 29.
+    Found 4x4-bit multiplier for signal <units$mult0000> created at line 36.
+    Found 4-bit subtractor for signal <units$sub0000> created at line 36.
+    Summary:
+	inferred  44 D-type flip-flop(s).
+	inferred   2 Adder/Subtractor(s).
+	inferred   4 Multiplier(s).
+Unit <bin2bcd> synthesized.
+
+
+Synthesizing Unit <radar_video>.
+    Related source file is "radar_video.v".
+WARNING:Xst:647 - Input <x<0>> is never used. This port will be preserved and left unconnected if it belongs to a top-level block or it belongs to a sub-block and the hierarchy of this sub-block is preserved.
+WARNING:Xst:647 - Input <y<0>> is never used. This port will be preserved and left unconnected if it belongs to a top-level block or it belongs to a sub-block and the hierarchy of this sub-block is preserved.
+WARNING:Xst:646 - Signal <vr> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <vg> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <vb> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <updir_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <tr2_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <tr1_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <sin_q/1/sin_q<31:10>> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <ring_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <rad60_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <rad30_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <inside_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <grid_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <dyu> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <cos_q/1/cos_q<31:10>> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <behind_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:646 - Signal <beam_v> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+WARNING:Xst:643 - "radar_video.v" line 147: The result of a 20x10-bit multiplication is partially used. Only the 20 least significant bits are used. If you are doing this on purpose, you may safely ignore this warning. Otherwise, make sure you are not losing information, leading to unexpected circuit behavior.
+    Found 64x9-bit ROM for signal <a222x2$mux0001>.
+    Found 64x9-bit ROM for signal <a222x2$mux0002>.
+    Found 64x9-bit ROM for signal <a222x2$mux0003>.
+    Found 64x9-bit ROM for signal <a222x2$mux0004>.
+    Found 16x7-bit ROM for signal <a222x2$mux0005>.
+    Found 16x7-bit ROM for signal <a222x2$mux0006>.
+    Found 16x7-bit ROM for signal <a222x2$mux0007>.
+    Found 16x7-bit ROM for signal <a222x2$mux0008>.
+    Found 16x7-bit ROM for signal <a222x2$mux0009>.
+    Found 16x7-bit ROM for signal <a222x2$mux0010>.
+    Found 20-bit register for signal <a222x2>.
+    Found 20-bit adder for signal <a222x2$addsub0000> created at line 147.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0000> created at line 85.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0001> created at line 85.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0002> created at line 84.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0003> created at line 83.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0004> created at line 82.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0005> created at line 81.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0006> created at line 42.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0007> created at line 42.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0008> created at line 85.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0009> created at line 85.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0010> created at line 84.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0011> created at line 83.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0012> created at line 82.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0013> created at line 81.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0014> created at line 42.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0015> created at line 85.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0016> created at line 85.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0017> created at line 84.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0018> created at line 83.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0019> created at line 82.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0020> created at line 81.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0021> created at line 42.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0022> created at line 85.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0023> created at line 85.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0024> created at line 84.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0025> created at line 83.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0026> created at line 82.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0027> created at line 81.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0028> created at line 42.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0029> created at line 85.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0030> created at line 85.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0031> created at line 84.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0032> created at line 83.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0033> created at line 82.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0034> created at line 81.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0035> created at line 42.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0036> created at line 85.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0037> created at line 85.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0038> created at line 84.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0039> created at line 83.
+    Found 4-bit comparator greatequal for signal <a222x2$cmp_ge0040> created at line 82.
+    Found 3-bit comparator greatequal for signal <a222x2$cmp_ge0041> created at line 81.
+    Found 9-bit comparator greatequal for signal <a222x2$cmp_ge0042> created at line 42.
+    Found 33-bit comparator greater for signal <a222x2$cmp_gt0000> created at line 30.
+    Found 33-bit comparator lessequal for signal <a222x2$cmp_le0000> created at line 31.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0001> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0002> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0003> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0004> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0005> created at line 83.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0006> created at line 82.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0007> created at line 79.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0008> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0009> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0010> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0011> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0012> created at line 83.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0013> created at line 82.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0014> created at line 79.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0015> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0016> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0017> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0018> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0019> created at line 83.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0020> created at line 82.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0021> created at line 79.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0022> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0023> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0024> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0025> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0026> created at line 83.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0027> created at line 82.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0028> created at line 79.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0029> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0030> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0031> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0032> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0033> created at line 83.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0034> created at line 82.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0035> created at line 79.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0036> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0037> created at line 85.
+    Found 3-bit comparator lessequal for signal <a222x2$cmp_le0038> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0039> created at line 84.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0040> created at line 83.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0041> created at line 82.
+    Found 4-bit comparator lessequal for signal <a222x2$cmp_le0042> created at line 79.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0000> created at line 42.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0001> created at line 42.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0002> created at line 42.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0003> created at line 42.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0004> created at line 42.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0005> created at line 42.
+    Found 9-bit comparator less for signal <a222x2$cmp_lt0006> created at line 42.
+    Found 20x10-bit multiplier for signal <a222x2$mult0001> created at line 147.
+    Found 20-bit register for signal <a222y2>.
+    Found 10x10-bit multiplier for signal <a222y2$mult0000> created at line 148.
+    Found 1-bit register for signal <act1>.
+    Found 1-bit register for signal <act2>.
+    Found 1-bit register for signal <act3>.
+    Found 1-bit register for signal <act4>.
+    Found 16-bit register for signal <addr2>.
+    Found 16-bit adder for signal <addr2$add0000> created at line 156.
+    Found 16-bit adder for signal <addr2$addsub0000> created at line 156.
+    Found 11-bit comparator lessequal for signal <addr2$cmp_le0000> created at line 155.
+    Found 9-bit comparator less for signal <addr2$cmp_lt0000> created at line 155.
+    Found 10-bit register for signal <adx2>.
+    Found 10-bit adder for signal <adx2$addsub0000> created at line 145.
+    Found 11-bit comparator less for signal <adx2$cmp_lt0000> created at line 145.
+    Found 21-bit register for signal <along3>.
+    Found 21-bit adder for signal <along3$add0000> created at line 172.
+    Found 1-bit register for signal <b5>.
+    Found 10-bit register for signal <bc1>.
+    Found 10-bit register for signal <bs1>.
+    Found 21-bit register for signal <c30_3>.
+    Found 21-bit subtractor for signal <c30_3$sub0000> created at line 173.
+    Found 21-bit register for signal <c60_3>.
+    Found 21-bit subtractor for signal <c60_3$sub0000> created at line 174.
+    Found 4-bit register for signal <ca0>.
+    Found 4-bit register for signal <ca1>.
+    Found 4-bit register for signal <ca2>.
+    Found 4-bit register for signal <cd0>.
+    Found 4-bit register for signal <cd1>.
+    Found 4-bit register for signal <cd2>.
+    Found 1-bit register for signal <chk4>.
+    Found 1-bit xor2 for signal <chk4$xor0000> created at line 215.
+    Found 9-bit adder for signal <cos_q$sub0000> created at line 46.
+    Found 9-bit register for signal <cx1>.
+    Found 9-bit register for signal <cx2>.
+    Found 9-bit register for signal <cx3>.
+    Found 9-bit register for signal <cy1>.
+    Found 9-bit register for signal <cy2>.
+    Found 9-bit register for signal <cy3>.
+    Found 10-bit register for signal <dx1>.
+    Found 10-bit subtractor for signal <dx1$sub0000> created at line 127.
+    Found 20-bit register for signal <dxc2>.
+    Found 10x10-bit multiplier for signal <dxc2$mult0000> created at line 143.
+    Found 20-bit register for signal <dxs2>.
+    Found 10x10-bit multiplier for signal <dxs2$mult0000> created at line 142.
+    Found 1-bit register for signal <dxzero_2>.
+    Found 1-bit register for signal <dxzero_3>.
+    Found 10-bit register for signal <dy1>.
+    Found 10-bit adder for signal <dy1$sub0000> created at line 128.
+    Found 10-bit register for signal <dy2>.
+    Found 20-bit register for signal <dyc2>.
+    Found 10x10-bit multiplier for signal <dyc2$mult0000> created at line 141.
+    Found 1-bit register for signal <dyge0_2>.
+    Found 11-bit comparator greatequal for signal <dyge0_2$cmp_ge0000> created at line 149.
+    Found 1-bit register for signal <dyge0_3>.
+    Found 1-bit register for signal <dypos_2>.
+    Found 11-bit comparator greater for signal <dypos_2$cmp_gt0000> created at line 150.
+    Found 1-bit register for signal <dypos_3>.
+    Found 20-bit register for signal <dys2>.
+    Found 10x10-bit multiplier for signal <dys2$mult0000> created at line 144.
+    Found 1-bit register for signal <dyzero_2>.
+    Found 1-bit register for signal <dyzero_3>.
+    Found 1-bit register for signal <f_ang4>.
+    Found 1-bit register for signal <f_beam4>.
+    Found 1-bit register for signal <f_dist4>.
+    Found 1-bit register for signal <f_grid4>.
+    Found 1-bit register for signal <f_tgt4>.
+    Found 1-bit register for signal <f_tr1_4>.
+    Found 1-bit register for signal <f_tr2_4>.
+    Found 1-bit register for signal <g5>.
+    Found 1-bit register for signal <hs1>.
+    Found 1-bit register for signal <hs2>.
+    Found 1-bit register for signal <hs3>.
+    Found 1-bit register for signal <hs4>.
+    Found 1-bit register for signal <hs5>.
+    Found 1-bit register for signal <inram2>.
+    Found 1-bit register for signal <inram3>.
+    Found 21-bit register for signal <lat3>.
+    Found 21-bit subtractor for signal <lat3$sub0000> created at line 171.
+    Found 32-bit comparator greatequal for signal <old_beam_v_23$cmp_ge0000> created at line 200.
+    Found 22-bit comparator lessequal for signal <old_beam_v_23$cmp_le0000> created at line 200.
+    Found 21-bit adder for signal <old_behind_v_21$addsub0000> created at line 198.
+    Found 32-bit comparator greatequal for signal <old_rad30_v_18$cmp_ge0000> created at line 190.
+    Found 22-bit comparator lessequal for signal <old_rad30_v_18$cmp_le0000> created at line 190.
+    Found 32-bit comparator greatequal for signal <old_rad60_v_19$cmp_ge0000> created at line 191.
+    Found 22-bit comparator lessequal for signal <old_rad60_v_19$cmp_le0000> created at line 191.
+    Found 21-bit comparator greatequal for signal <old_ring_v_17$cmp_ge0000> created at line 187.
+    Found 21-bit comparator greatequal for signal <old_ring_v_17$cmp_ge0001> created at line 187.
+    Found 21-bit comparator greatequal for signal <old_ring_v_17$cmp_ge0002> created at line 187.
+    Found 21-bit comparator less for signal <old_ring_v_17$cmp_lt0000> created at line 187.
+    Found 21-bit comparator less for signal <old_ring_v_17$cmp_lt0001> created at line 187.
+    Found 22-bit comparator greater for signal <old_tr1_v_24$cmp_gt0000> created at line 201.
+    Found 21-bit comparator lessequal for signal <old_tr1_v_24$cmp_le0000> created at line 201.
+    Found 21-bit comparator lessequal for signal <old_tr2_v_25$cmp_le0000> created at line 202.
+    Found 22-bit comparator greater for signal <old_updir_v_20$cmp_gt0000> created at line 197.
+    Found 21-bit register for signal <r2_3>.
+    Found 21-bit adder for signal <r2_3$add0000> created at line 170.
+    Found 1-bit register for signal <r5>.
+    Found 1-bit register for signal <spr4>.
+    Found 20-bit register for signal <sqx2>.
+    Found 10x10-bit multiplier for signal <sqx2$mult0000> created at line 139.
+    Found 20-bit register for signal <sqy2>.
+    Found 10x10-bit multiplier for signal <sqy2$mult0000> created at line 140.
+    Found 1-bit register for signal <up1>.
+    Found 1-bit register for signal <up2>.
+    Found 1-bit register for signal <up3>.
+    Found 1-bit register for signal <vs1>.
+    Found 1-bit register for signal <vs2>.
+    Found 1-bit register for signal <vs3>.
+    Found 1-bit register for signal <vs4>.
+    Found 1-bit register for signal <vs5>.
+    Summary:
+	inferred  10 ROM(s).
+	inferred 458 D-type flip-flop(s).
+	inferred  23 Adder/Subtractor(s).
+	inferred   8 Multiplier(s).
+	inferred 115 Comparator(s).
+Unit <radar_video> synthesized.
+
+
+Synthesizing Unit <radar_top>.
+    Related source file is "radar_top.v".
+WARNING:Xst:647 - Input <sw<2>> is never used. This port will be preserved and left unconnected if it belongs to a top-level block or it belongs to a sub-block and the hierarchy of this sub-block is preserved.
+WARNING:Xst:646 - Signal <sin_q/1/sin_q<1:0>> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+    Found 64x9-bit ROM for signal <sin_tab_lookup$mux0000>.
+    Found 64x9-bit ROM for signal <sin_tab_lookup$mux0001>.
+    Found 8-bit adder for signal <d_demo>.
+    Found 33-bit comparator greater for signal <i_2$cmp_gt0000> created at line 30.
+    Found 7-bit register for signal <last_angle>.
+    Found 8-bit register for signal <last_dist>.
+    Found 1-bit register for signal <last_hit>.
+    Found 1-bit register for signal <last_up>.
+    Found 6-bit register for signal <sa>.
+    Found 6-bit register for signal <sb>.
+    Found 7-bit adder for signal <servo_ang$addsub0000> created at line 39.
+    Found 33-bit comparator lessequal for signal <sin_q$cmp_le0000> created at line 31.
+    Summary:
+	inferred   2 ROM(s).
+	inferred  29 D-type flip-flop(s).
+	inferred   3 Adder/Subtractor(s).
+	inferred   2 Comparator(s).
+Unit <radar_top> synthesized.
+
+INFO:Xst:1767 - HDL ADVISOR - Resource sharing has identified that some arithmetic operations in this design can share the same physical resources for reduced device utilization. For improved clock frequency you may try to disable resource sharing.
+
+=========================================================================
+HDL Synthesis Report
+
+Macro Statistics
+# RAMs                                                 : 2
+ 48640x1-bit dual-port RAM                             : 1
+ 91x16-bit single-port RAM                             : 1
+# ROMs                                                 : 17
+ 16x7-bit ROM                                          : 6
+ 4x32-bit ROM                                          : 1
+ 64x9-bit ROM                                          : 10
+# Multipliers                                          : 20
+ 10x10-bit multiplier                                  : 7
+ 10x9-bit multiplier                                   : 1
+ 20x10-bit multiplier                                  : 1
+ 2x7-bit multiplier                                    : 2
+ 4x4-bit multiplier                                    : 2
+ 7x11-bit multiplier                                   : 1
+ 7x8-bit multiplier                                    : 2
+ 8x6-bit multiplier                                    : 2
+ 8x9-bit multiplier                                    : 1
+ 9x9-bit multiplier                                    : 1
+# Adders/Subtractors                                   : 47
+ 10-bit adder                                          : 2
+ 10-bit subtractor                                     : 1
+ 16-bit adder                                          : 5
+ 17-bit adder                                          : 1
+ 18-bit adder                                          : 2
+ 19-bit adder                                          : 1
+ 2-bit adder                                           : 1
+ 20-bit adder                                          : 1
+ 21-bit adder                                          : 3
+ 21-bit subtractor                                     : 3
+ 32-bit adder                                          : 5
+ 32-bit subtractor                                     : 2
+ 4-bit subtractor                                      : 2
+ 6-bit adder                                           : 1
+ 7-bit adder                                           : 1
+ 7-bit addsub                                          : 1
+ 7-bit subtractor                                      : 2
+ 8-bit adder                                           : 2
+ 9-bit adder                                           : 3
+ 9-bit subtractor                                      : 8
+# Counters                                             : 5
+ 10-bit up counter                                     : 2
+ 16-bit up counter                                     : 1
+ 20-bit up counter                                     : 1
+ 6-bit up counter                                      : 1
+# Registers                                            : 217
+ 1-bit register                                        : 145
+ 10-bit register                                       : 6
+ 16-bit register                                       : 4
+ 17-bit register                                       : 2
+ 18-bit register                                       : 1
+ 2-bit register                                        : 7
+ 20-bit register                                       : 8
+ 21-bit register                                       : 5
+ 4-bit register                                        : 14
+ 6-bit register                                        : 3
+ 7-bit register                                        : 8
+ 8-bit register                                        : 7
+ 9-bit register                                        : 7
+# Comparators                                          : 135
+ 10-bit comparator greatequal                          : 2
+ 10-bit comparator less                                : 4
+ 11-bit comparator greatequal                          : 1
+ 11-bit comparator greater                             : 1
+ 11-bit comparator less                                : 1
+ 11-bit comparator lessequal                           : 1
+ 16-bit comparator greatequal                          : 4
+ 16-bit comparator less                                : 2
+ 20-bit comparator greatequal                          : 1
+ 21-bit comparator greatequal                          : 3
+ 21-bit comparator less                                : 2
+ 21-bit comparator lessequal                           : 3
+ 22-bit comparator greater                             : 2
+ 22-bit comparator lessequal                           : 3
+ 3-bit comparator greatequal                           : 12
+ 3-bit comparator lessequal                            : 12
+ 32-bit comparator greatequal                          : 3
+ 33-bit comparator greater                             : 3
+ 33-bit comparator lessequal                           : 3
+ 4-bit comparator greatequal                           : 24
+ 4-bit comparator lessequal                            : 30
+ 8-bit comparator greatequal                           : 2
+ 8-bit comparator lessequal                            : 1
+ 9-bit comparator greatequal                           : 7
+ 9-bit comparator less                                 : 8
+# Multiplexers                                         : 1
+ 1-bit 91-to-1 multiplexer                             : 1
+# Xors                                                 : 1
+ 1-bit xor2                                            : 1
+
+=========================================================================
+
+=========================================================================
+*                       Advanced HDL Synthesis                          *
+=========================================================================
+
+Analyzing FSM <FSM_1> for best encoding.
+Optimizing FSM <u_plot/state/FSM> on signal <state[1:7]> with one-hot encoding.
+-------------------
+ State | Encoding
+-------------------
+ 000   | 0000100
+ 001   | 0000010
+ 010   | 0001000
+ 011   | 0010000
+ 100   | 0100000
+ 101   | 1000000
+ 110   | 0000001
+-------------------
+Analyzing FSM <FSM_0> for best encoding.
+Optimizing FSM <u_ctrl/state/FSM> on signal <state[1:6]> with one-hot encoding.
+-------------------
+ State | Encoding
+-------------------
+ 000   | 000001
+ 001   | 000010
+ 010   | 000100
+ 011   | 001000
+ 100   | 010000
+ 101   | 100000
+-------------------
+INFO:Xst:2261 - The FF/Latch <hundreds_2> in Unit <u_bcd_dist> is equivalent to the following FF/Latch, which will be removed : <hundreds_3> 
+INFO:Xst:2261 - The FF/Latch <hundreds_2> in Unit <u_bcd_ang> is equivalent to the following FF/Latch, which will be removed : <hundreds_3> 
+WARNING:Xst:1710 - FF/Latch <hundreds_2> (without init value) has a constant value of 0 in block <u_bcd_dist>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:1293 - FF/Latch <d1_0> has a constant value of 0 in block <u_bcd_ang>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:1710 - FF/Latch <hundreds_2> (without init value) has a constant value of 0 in block <u_bcd_ang>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:1293 - FF/Latch <bs1_9> has a constant value of 0 in block <u_video>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:2677 - Node <d1_7> of sequential type is unconnected in block <u_bcd_dist>.
+WARNING:Xst:2677 - Node <r3_4> of sequential type is unconnected in block <u_bcd_dist>.
+WARNING:Xst:2677 - Node <r3_5> of sequential type is unconnected in block <u_bcd_dist>.
+WARNING:Xst:2677 - Node <r3_6> of sequential type is unconnected in block <u_bcd_dist>.
+WARNING:Xst:2677 - Node <d1_7> of sequential type is unconnected in block <u_bcd_ang>.
+WARNING:Xst:2677 - Node <r3_4> of sequential type is unconnected in block <u_bcd_ang>.
+WARNING:Xst:2677 - Node <r3_5> of sequential type is unconnected in block <u_bcd_ang>.
+WARNING:Xst:2677 - Node <r3_6> of sequential type is unconnected in block <u_bcd_ang>.
+WARNING:Xst:2404 -  FFs/Latches <hundreds<3:2>> (without init value) have a constant value of 0 in block <bin2bcd>.
+
+Synthesizing (advanced) Unit <bin2bcd>.
+	Found pipelined multiplier on signal <units_mult0000>:
+		- 1 pipeline level(s) found in a register on signal <t3>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <t3_mult0000>:
+		- 1 pipeline level(s) found in a register on signal <r2>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <r2_mult0000>:
+		- 1 pipeline level(s) found in a register on signal <h1>.
+		Pushing register(s) into the multiplier macro.
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier Mmult_units_mult0000 by adding 1 register level(s).
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier Mmult_t3_mult0000 by adding 1 register level(s).
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier Mmult_r2_mult0000 by adding 1 register level(s).
+Unit <bin2bcd> synthesized (advanced).
+
+Synthesizing (advanced) Unit <radar_top>.
+INFO:Xst:3226 - The RAM <u_ram/Mram_ram> will be implemented as a BLOCK RAM, absorbing the following register(s): <u_ram/rdata>
+    -----------------------------------------------------------------------
+    | ram_type           | Block                               |          |
+    -----------------------------------------------------------------------
+    | Port A                                                              |
+    |     aspect ratio   | 48640-word x 1-bit                  |          |
+    |     mode           | read-first                          |          |
+    |     clkA           | connected to signal <clk_50>        | rise     |
+    |     weA            | connected to signal <ram_we>        | high     |
+    |     addrA          | connected to signal <ram_waddr>     |          |
+    |     diA            | connected to signal <ram_wdata>     |          |
+    -----------------------------------------------------------------------
+    | optimization       | speed                               |          |
+    -----------------------------------------------------------------------
+    | Port B                                                              |
+    |     aspect ratio   | 48640-word x 1-bit                  |          |
+    |     mode           | write-first                         |          |
+    |     clkB           | connected to signal <clk_50>        | rise     |
+    |     addrB          | connected to signal <ram_raddr>     |          |
+    |     doB            | connected to signal <ram_rdata>     |          |
+    -----------------------------------------------------------------------
+    | optimization       | speed                               |          |
+    -----------------------------------------------------------------------
+	Found pipelined multiplier on signal <u_plot/addr_r_mult0001>:
+		- 1 pipeline level(s) found in a register on signal <u_plot/y_r>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/dxc2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dx1>.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/bc1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/dxs2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dx1>.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/bs1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/sqx2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dx1>.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dx1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/dys2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dy1>.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/bs1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/a222y2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dy1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/dyc2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dy1>.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/bc1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/sqy2_mult0000>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dy1>.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_video/dy1>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_plot/prod_y_mult0001>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_plot/d_i>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_plot/prod_x_mult0001>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+
+		- 1 pipeline level(s) found in a register on signal <u_plot/d_i>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/a222x2_mult0001>:
+		- 1 pipeline level(s) found in a register connected to the multiplier macro output.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/u_bcd_ang/h1_mult0000>:
+		- 1 pipeline level(s) found in a register on signal <N0>.
+		Pushing register(s) into the multiplier macro.
+	Found pipelined multiplier on signal <u_video/u_bcd_dist/h1_mult0000>:
+		- 1 pipeline level(s) found in a register on signal <led>.
+		Pushing register(s) into the multiplier macro.
+INFO:Xst:3225 - The RAM <u_plot/Mram_prev_addr> will be implemented as BLOCK RAM
+    -----------------------------------------------------------------------
+    | ram_type           | Block                               |          |
+    -----------------------------------------------------------------------
+    | Port A                                                              |
+    |     aspect ratio   | 91-word x 16-bit                    |          |
+    |     mode           | write-first                         |          |
+    |     clkA           | connected to signal <clk_50>        | rise     |
+    |     weA            | connected to signal <u_plot/_cmp_eq0000_0> | high     |
+    |     addrA          | connected to signal <u_plot/a_i>    |          |
+    |     diA            | connected to signal <u_plot/addr_r> |          |
+    -----------------------------------------------------------------------
+    | optimization       | speed                               |          |
+    -----------------------------------------------------------------------
+    | Port B                                                              |
+    |     aspect ratio   | 91-word x 16-bit                    |          |
+    |     mode           | write-first                         |          |
+    |     clkB           | connected to signal <clk_50>        | rise     |
+    |     addrB          | connected to signal <m_angle>       |          |
+    |     doB            | connected to internal node          |          |
+    -----------------------------------------------------------------------
+    | optimization       | speed                               |          |
+    -----------------------------------------------------------------------
+INFO:Xst:3021 - HDL ADVISOR - Asynchronous or synchronous initialization of the register <u_plot/k> prevents it from being combined with the ROM <u_plot/Mrom_k_rom0000> for implementation as read-only block RAM.
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier u_plot/Mmult_addr_r_mult0001 by adding 1 register level(s).
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier u_video/Mmult_a222x2_mult0001 by adding 1 register level(s).
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier u_video/u_bcd_ang/Mmult_h1_mult0000 by adding 1 register level(s).
+INFO:Xst:2385 - HDL ADVISOR - You can improve the performance of the multiplier u_video/u_bcd_dist/Mmult_h1_mult0000 by adding 1 register level(s).
+Unit <radar_top> synthesized (advanced).
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/d1_7> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/d1_7> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/r2_4> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/r2_5> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/r2_6> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/r2_4> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/r2_5> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/r2_6> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/r3_4> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/r3_5> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/r3_6> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/r3_4> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/r3_5> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/r3_6> of sequential type is unconnected in block <radar_top>.
+
+=========================================================================
+Advanced HDL Synthesis Report
+
+Macro Statistics
+# RAMs                                                 : 2
+ 48640x1-bit dual-port block RAM                       : 1
+ 91x16-bit dual-port block RAM                         : 1
+# ROMs                                                 : 17
+ 16x7-bit ROM                                          : 6
+ 4x32-bit ROM                                          : 1
+ 64x9-bit ROM                                          : 10
+# Multipliers                                          : 20
+ 10x10-bit registered multiplier                       : 7
+ 10x9-bit registered multiplier                        : 1
+ 20x10-bit registered multiplier                       : 1
+ 2x7-bit registered multiplier                         : 2
+ 4x4-bit registered multiplier                         : 2
+ 7x11-bit multiplier                                   : 1
+ 7x8-bit registered multiplier                         : 2
+ 8x6-bit registered multiplier                         : 2
+ 8x9-bit registered multiplier                         : 1
+ 9x9-bit registered multiplier                         : 1
+# Adders/Subtractors                                   : 47
+ 10-bit adder                                          : 2
+ 10-bit subtractor                                     : 1
+ 16-bit adder                                          : 6
+ 17-bit adder                                          : 2
+ 18-bit adder                                          : 1
+ 2-bit adder                                           : 1
+ 20-bit adder                                          : 1
+ 21-bit adder                                          : 3
+ 21-bit subtractor                                     : 3
+ 3-bit subtractor                                      : 6
+ 32-bit adder                                          : 5
+ 32-bit subtractor                                     : 2
+ 4-bit subtractor                                      : 3
+ 6-bit adder                                           : 1
+ 7-bit adder                                           : 1
+ 7-bit addsub                                          : 1
+ 7-bit subtractor                                      : 2
+ 8-bit adder                                           : 2
+ 9-bit adder                                           : 3
+ 9-bit subtractor                                      : 1
+# Counters                                             : 5
+ 10-bit up counter                                     : 2
+ 16-bit up counter                                     : 1
+ 20-bit up counter                                     : 1
+ 6-bit up counter                                      : 1
+# Registers                                            : 613
+ Flip-Flops                                            : 613
+# Comparators                                          : 135
+ 10-bit comparator greatequal                          : 2
+ 10-bit comparator less                                : 4
+ 11-bit comparator greatequal                          : 1
+ 11-bit comparator greater                             : 1
+ 11-bit comparator less                                : 1
+ 11-bit comparator lessequal                           : 1
+ 16-bit comparator greatequal                          : 4
+ 16-bit comparator less                                : 2
+ 20-bit comparator greatequal                          : 1
+ 21-bit comparator greatequal                          : 3
+ 21-bit comparator less                                : 2
+ 21-bit comparator lessequal                           : 3
+ 22-bit comparator greater                             : 2
+ 22-bit comparator lessequal                           : 3
+ 3-bit comparator greatequal                           : 12
+ 3-bit comparator lessequal                            : 12
+ 32-bit comparator greatequal                          : 3
+ 33-bit comparator greater                             : 3
+ 33-bit comparator lessequal                           : 3
+ 4-bit comparator greatequal                           : 24
+ 4-bit comparator lessequal                            : 30
+ 8-bit comparator greatequal                           : 2
+ 8-bit comparator lessequal                            : 1
+ 9-bit comparator greatequal                           : 7
+ 9-bit comparator less                                 : 8
+# Multiplexers                                         : 1
+ 1-bit 91-to-1 multiplexer                             : 1
+# Xors                                                 : 1
+ 1-bit xor2                                            : 1
+
+=========================================================================
+
+=========================================================================
+*                         Low Level Synthesis                           *
+=========================================================================
+WARNING:Xst:1293 - FF/Latch <u_video/u_bcd_ang/d1_0> has a constant value of 0 in block <radar_top>. This FF/Latch will be trimmed during the optimization process.
+INFO:Xst:2261 - The FF/Latch <u_video/ca0_2> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/ca0_3> 
+WARNING:Xst:1426 - The value init of the FF/Latch u_video/ca2_0 hinder the constant cleaning in the block radar_top.
+   You should achieve better results by setting this init to 0.
+WARNING:Xst:1293 - FF/Latch <u_video/u_bcd_ang/r2_0> has a constant value of 0 in block <radar_top>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:1896 - Due to other FF/Latch trimming, FF/Latch <u_video/u_bcd_ang/r3_0> has a constant value of 0 in block <radar_top>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:1895 - Due to other FF/Latch trimming, FF/Latch <u_video/u_bcd_ang/units_0> (without init value) has a constant value of 0 in block <radar_top>. This FF/Latch will be trimmed during the optimization process.
+WARNING:Xst:2677 - Node <u_video/u_bcd_ang/Mmult_units_mult0000_0> of sequential type is unconnected in block <radar_top>.
+WARNING:Xst:2677 - Node <u_video/u_bcd_dist/Mmult_units_mult0000_0> of sequential type is unconnected in block <radar_top>.
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_dist/t3_0> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_dist/Mmult_units_mult0000_3> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_dist/t3_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_dist/Mmult_units_mult0000_2> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_dist/t3_2> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_dist/Mmult_units_mult0000_1> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_ang/h1_0> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_ang/Mmult_r2_mult0000_1> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_ang/h1_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_ang/Mmult_r2_mult0000_0> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_dist/h1_0> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_dist/Mmult_r2_mult0000_1> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_dist/h1_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_dist/Mmult_r2_mult0000_0> 
+INFO:Xst:2261 - The FF/Latch <u_video/c30_3_19> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/c30_3_20> 
+INFO:Xst:2261 - The FF/Latch <u_video/cy1_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/dy1_1> 
+INFO:Xst:2261 - The FF/Latch <u_video/cx1_0> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/dx1_0> 
+INFO:Xst:2261 - The FF/Latch <u_video/cx1_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/dx1_1> 
+INFO:Xst:2261 - The FF/Latch <u_video/cx1_2> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/dx1_2> 
+INFO:Xst:2261 - The FF/Latch <u_video/cx1_3> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/dx1_3> 
+INFO:Xst:2261 - The FF/Latch <u_video/cx1_4> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/dx1_4> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_ang/t3_0> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_ang/Mmult_units_mult0000_3> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_ang/t3_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_ang/Mmult_units_mult0000_2> 
+INFO:Xst:2261 - The FF/Latch <u_video/u_bcd_ang/t3_2> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/u_bcd_ang/Mmult_units_mult0000_1> 
+INFO:Xst:2261 - The FF/Latch <u_video/dy2_1> in Unit <radar_top> is equivalent to the following FF/Latch, which will be removed : <u_video/cy2_1> 
+
+Optimizing unit <radar_top> ...
+
+Optimizing unit <servo_pwm> ...
+
+Optimizing unit <radar_ctrl> ...
+
+Optimizing unit <vga_timing> ...
+
+Mapping all equations...
+Building and optimizing final netlist ...
+Found area constraint ratio of 100 (+ 5) on block radar_top, actual ratio is 22.
+FlipFlop u_plot/a_i_2 has been replicated 1 time(s)
+FlipFlop u_plot/a_i_6 has been replicated 1 time(s)
+
+Final Macro Processing ...
+
+Processing Unit <radar_top> :
+	Found 2-bit shift register for signal <sb_0>.
+	Found 2-bit shift register for signal <sb_1>.
+	Found 2-bit shift register for signal <sb_2>.
+	Found 2-bit shift register for signal <sb_3>.
+	Found 2-bit shift register for signal <sb_4>.
+	Found 2-bit shift register for signal <sb_5>.
+	Found 2-bit shift register for signal <u_video/cx3_0>.
+	Found 2-bit shift register for signal <u_video/cx3_1>.
+	Found 2-bit shift register for signal <u_video/cx3_2>.
+	Found 2-bit shift register for signal <u_video/cx3_3>.
+	Found 2-bit shift register for signal <u_video/cx3_4>.
+	Found 2-bit shift register for signal <u_video/cx3_5>.
+	Found 2-bit shift register for signal <u_video/cx3_6>.
+	Found 2-bit shift register for signal <u_video/cx3_7>.
+	Found 2-bit shift register for signal <u_video/cx3_8>.
+	Found 3-bit shift register for signal <u_video/cy3_0>.
+	Found 3-bit shift register for signal <u_video/cy3_2>.
+	Found 3-bit shift register for signal <u_video/cy3_3>.
+	Found 3-bit shift register for signal <u_video/cy3_4>.
+	Found 3-bit shift register for signal <u_video/cy3_5>.
+	Found 3-bit shift register for signal <u_video/cy3_6>.
+	Found 3-bit shift register for signal <u_video/cy3_7>.
+	Found 3-bit shift register for signal <u_video/cy3_8>.
+	Found 3-bit shift register for signal <u_video/act4>.
+	Found 2-bit shift register for signal <u_video/c60_3_0>.
+	Found 2-bit shift register for signal <u_video/c60_3_1>.
+	Found 2-bit shift register for signal <u_video/c60_3_2>.
+	Found 2-bit shift register for signal <u_video/c60_3_3>.
+	Found 2-bit shift register for signal <u_video/c60_3_4>.
+	Found 2-bit shift register for signal <u_video/c60_3_5>.
+	Found 2-bit shift register for signal <u_video/c60_3_6>.
+	Found 4-bit shift register for signal <u_video/hs5>.
+	Found 4-bit shift register for signal <u_video/vs5>.
+	Found 3-bit shift register for signal <u_video/up3>.
+	Found 3-bit shift register for signal <u_video/u_bcd_ang/hundreds_0>.
+	Found 3-bit shift register for signal <u_video/u_bcd_ang/hundreds_1>.
+	Found 2-bit shift register for signal <u_video/u_bcd_ang/r3_1>.
+	Found 2-bit shift register for signal <u_video/u_bcd_ang/r3_2>.
+	Found 2-bit shift register for signal <u_video/u_bcd_ang/r3_3>.
+	Found 3-bit shift register for signal <u_video/u_bcd_dist/hundreds_0>.
+	Found 3-bit shift register for signal <u_video/u_bcd_dist/hundreds_1>.
+	Found 2-bit shift register for signal <u_video/u_bcd_dist/r3_1>.
+	Found 2-bit shift register for signal <u_video/u_bcd_dist/r3_2>.
+	Found 2-bit shift register for signal <u_video/u_bcd_dist/r3_3>.
+	Found 2-bit shift register for signal <u_video/u_bcd_ang/tens_3>.
+	Found 2-bit shift register for signal <u_video/u_bcd_dist/tens_3>.
+	Found 3-bit shift register for signal <u_video/u_bcd_dist/units_0>.
+Unit <radar_top> processed.
+
+=========================================================================
+Final Register Report
+
+Macro Statistics
+# Registers                                            : 573
+ Flip-Flops                                            : 573
+# Shift Registers                                      : 47
+ 2-bit shift register                                  : 30
+ 3-bit shift register                                  : 15
+ 4-bit shift register                                  : 2
+
+=========================================================================
+
+=========================================================================
+*                           Partition Report                            *
+=========================================================================
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+=========================================================================
+*                            Final Report                               *
+=========================================================================
+Final Results
+RTL Top Level Output File Name     : radar_top.ngr
+Top Level Output File Name         : radar_top
+Output Format                      : NGC
+Optimization Goal                  : Speed
+Keep Hierarchy                     : No
+
+Design Statistics
+# IOs                              : 23
+
+Cell Usage :
+# BELS                             : 2812
+#      GND                         : 1
+#      INV                         : 92
+#      LUT1                        : 132
+#      LUT2                        : 223
+#      LUT2_D                      : 6
+#      LUT2_L                      : 1
+#      LUT3                        : 312
+#      LUT3_D                      : 7
+#      LUT3_L                      : 7
+#      LUT4                        : 939
+#      LUT4_D                      : 7
+#      LUT4_L                      : 32
+#      MULT_AND                    : 6
+#      MUXCY                       : 482
+#      MUXF5                       : 186
+#      MUXF6                       : 72
+#      MUXF7                       : 5
+#      MUXF8                       : 2
+#      VCC                         : 1
+#      XORCY                       : 299
+# FlipFlops/Latches                : 620
+#      FD                          : 266
+#      FDE                         : 191
+#      FDR                         : 80
+#      FDRE                        : 56
+#      FDRS                        : 4
+#      FDS                         : 16
+#      FDSE                        : 7
+# RAMS                             : 4
+#      RAMB16_S18_S18              : 1
+#      RAMB16_S1_S1                : 3
+# Shift Registers                  : 47
+#      SRL16                       : 47
+# Clock Buffers                    : 1
+#      BUFGP                       : 1
+# IO Buffers                       : 21
+#      IBUF                        : 6
+#      OBUF                        : 15
+# MULTs                            : 17
+#      MULT18X18SIO                : 17
+=========================================================================
+
+Device utilization summary:
+---------------------------
+
+Selected Device : 3s500efg320-4 
+
+ Number of Slices:                     1007  out of   4656    21%  
+ Number of Slice Flip Flops:            620  out of   9312     6%  
+ Number of 4 input LUTs:               1805  out of   9312    19%  
+    Number used as logic:              1758
+    Number used as Shift registers:      47
+ Number of IOs:                          23
+ Number of bonded IOBs:                  22  out of    232     9%  
+ Number of BRAMs:                         4  out of     20    20%  
+ Number of MULT18X18SIOs:                17  out of     20    85%  
+ Number of GCLKs:                         1  out of     24     4%  
+
+---------------------------
+Partition Resource Summary:
+---------------------------
+
+  No Partitions were found in this design.
+
+---------------------------
+
+
+=========================================================================
+TIMING REPORT
+
+NOTE: THESE TIMING NUMBERS ARE ONLY A SYNTHESIS ESTIMATE.
+      FOR ACCURATE TIMING INFORMATION PLEASE REFER TO THE TRACE REPORT
+      GENERATED AFTER PLACE-and-ROUTE.
+
+Clock Information:
+------------------
+-----------------------------------+------------------------+-------+
+Clock Signal                       | Clock buffer(FF name)  | Load  |
+-----------------------------------+------------------------+-------+
+clk_50                             | BUFGP                  | 685   |
+-----------------------------------+------------------------+-------+
+
+Asynchronous Control Signals Information:
+----------------------------------------
+No asynchronous control signals found in this design
+
+Timing Summary:
+---------------
+Speed Grade: -4
+
+   Minimum period: 15.913ns (Maximum Frequency: 62.843MHz)
+   Minimum input arrival time before clock: 2.059ns
+   Maximum output required time after clock: 4.310ns
+   Maximum combinational path delay: No path found
+
+Timing Detail:
+--------------
+All values displayed in nanoseconds (ns)
+
+=========================================================================
+Timing constraint: Default period analysis for Clock 'clk_50'
+  Clock period: 15.913ns (frequency: 62.843MHz)
+  Total number of paths / destination ports: 101709 / 1503
+-------------------------------------------------------------------------
+Delay:               15.913ns (Levels of Logic = 14)
+  Source:            u_plot/a_i_0 (FF)
+  Destination:       u_plot/Mmult_prod_x_mult0001 (MULT)
+  Source Clock:      clk_50 rising
+  Destination Clock: clk_50 rising
+
+  Data Path: u_plot/a_i_0 to u_plot/Mmult_prod_x_mult0001
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDE:C->Q             81   0.591   1.453  u_plot/a_i_0 (u_plot/a_i_0)
+     LUT2:I0->O            5   0.704   0.712  u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<5>111 (N146)
+     LUT4:I1->O           20   0.704   1.106  u_plot/Msub__old_cos_q_1_sin_tab_lookup_2_idx_8_xor<2>11 (u_plot/_old_cos_q_1_sin_tab_lookup_2_idx_8<2>)
+     LUT4:I3->O            1   0.704   0.455  u_plot/Mrom_prod_x_mux00021_f5_0_SW1 (N2371)
+     LUT4:I2->O            1   0.704   0.424  u_plot/Madd_cos_q_not0000<1>1_SW0 (N2391)
+     LUT4:I3->O            1   0.704   0.000  u_plot/Madd_cos_q_not0000<1>1 (u_plot/Madd_cos_q_not0000<1>)
+     MUXCY:S->O            1   0.464   0.000  u_plot/Madd_cos_q_sub0000_cy<1> (u_plot/Madd_cos_q_sub0000_cy<1>)
+     MUXCY:CI->O           1   0.059   0.000  u_plot/Madd_cos_q_sub0000_cy<2> (u_plot/Madd_cos_q_sub0000_cy<2>)
+     MUXCY:CI->O           1   0.059   0.000  u_plot/Madd_cos_q_sub0000_cy<3> (u_plot/Madd_cos_q_sub0000_cy<3>)
+     MUXCY:CI->O           1   0.059   0.000  u_plot/Madd_cos_q_sub0000_cy<4> (u_plot/Madd_cos_q_sub0000_cy<4>)
+     MUXCY:CI->O           1   0.059   0.000  u_plot/Madd_cos_q_sub0000_cy<5> (u_plot/Madd_cos_q_sub0000_cy<5>)
+     MUXCY:CI->O           1   0.059   0.000  u_plot/Madd_cos_q_sub0000_cy<6> (u_plot/Madd_cos_q_sub0000_cy<6>)
+     MUXCY:CI->O           0   0.059   0.000  u_plot/Madd_cos_q_sub0000_cy<7> (u_plot/Madd_cos_q_sub0000_cy<7>)
+     XORCY:CI->O           2   0.804   0.526  u_plot/Madd_cos_q_sub0000_xor<8> (u_plot/cos_q_sub0000<8>)
+     LUT2:I1->O            9   0.704   0.820  u_plot/cos_q_1_cos_q<9>1 (u_plot/cos_q_1_cos_q<9>)
+     MULT18X18SIO:A9           3.980          u_plot/Mmult_prod_x_mult0001
+    ----------------------------------------
+    Total                     15.913ns (10.417ns logic, 5.496ns route)
+                                       (65.5% logic, 34.5% route)
+
+=========================================================================
+Timing constraint: Default OFFSET IN BEFORE for Clock 'clk_50'
+  Total number of paths / destination ports: 6 / 6
+-------------------------------------------------------------------------
+Offset:              2.059ns (Levels of Logic = 1)
+  Source:            echo_i (PAD)
+  Destination:       Mshreg_sb_2 (FF)
+  Destination Clock: clk_50 rising
+
+  Data Path: echo_i to Mshreg_sb_2
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     IBUF:I->O             1   1.218   0.420  echo_i_IBUF (echo_i_IBUF)
+     SRL16:D                   0.421          Mshreg_sb_2
+    ----------------------------------------
+    Total                      2.059ns (1.639ns logic, 0.420ns route)
+                                       (79.6% logic, 20.4% route)
+
+=========================================================================
+Timing constraint: Default OFFSET OUT AFTER for Clock 'clk_50'
+  Total number of paths / destination ports: 15 / 15
+-------------------------------------------------------------------------
+Offset:              4.310ns (Levels of Logic = 1)
+  Source:            u_ctrl/trig_r (FF)
+  Destination:       trig_o (PAD)
+  Source Clock:      clk_50 rising
+
+  Data Path: u_ctrl/trig_r to trig_o
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDR:C->Q              2   0.591   0.447  u_ctrl/trig_r (u_ctrl/trig_r)
+     OBUF:I->O                 3.272          trig_o_OBUF (trig_o)
+    ----------------------------------------
+    Total                      4.310ns (3.863ns logic, 0.447ns route)
+                                       (89.6% logic, 10.4% route)
+
+=========================================================================
+
+
+Total REAL time to Xst completion: 22.00 secs
+Total CPU time to Xst completion: 10.80 secs
+ 
+--> 
+
+
+Total memory usage is 681644 kilobytes
+
+Number of errors   :    0 (   0 filtered)
+Number of warnings :   60 (   0 filtered)
+Number of infos    :   32 (   0 filtered)
+

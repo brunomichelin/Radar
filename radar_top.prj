@@ -1,0 +1,8 @@
+verilog work "bin2bcd.v"
+verilog work "vga_timing.v"
+verilog work "target_ram.v"
+verilog work "target_plot.v"
+verilog work "servo_pwm.v"
+verilog work "radar_video.v"
+verilog work "radar_ctrl.v"
+verilog work "radar_top.v"

@@ -1,0 +1,49 @@
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc radar_s3e.ucf -p xc3s500e-fg320-4 radar_top.ngc radar_top.ngd  
+map -intstyle ise -p xc3s500e-fg320-4 -cm area -ir off -pr off -c 100 -o radar_top_map.ncd radar_top.ngd radar_top.pcf 
+par -w -intstyle ise -ol high -t 1 radar_top_map.ncd radar_top.ncd radar_top.pcf 
+trce -intstyle ise -v 3 -s 4 -n 3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf -ucf radar_s3e.ucf 
+bitgen -intstyle ise -f radar_top.ut radar_top.ncd 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc radar_s3e.ucf -p xc3s500e-fg320-4 radar_top.ngc radar_top.ngd  
+map -intstyle ise -p xc3s500e-fg320-4 -cm area -ir off -pr off -c 100 -o radar_top_map.ncd radar_top.ngd radar_top.pcf 
+par -w -intstyle ise -ol high -t 1 radar_top_map.ncd radar_top.ncd radar_top.pcf 
+trce -intstyle ise -v 3 -s 4 -n 3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf -ucf radar_s3e.ucf 
+bitgen -intstyle ise -f radar_top.ut radar_top.ncd 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc radar_s3e.ucf -p xc3s500e-fg320-4 radar_top.ngc radar_top.ngd  
+map -intstyle ise -p xc3s500e-fg320-4 -cm area -ir off -pr off -c 100 -o radar_top_map.ncd radar_top.ngd radar_top.pcf 
+par -w -intstyle ise -ol high -t 1 radar_top_map.ncd radar_top.ncd radar_top.pcf 
+trce -intstyle ise -v 3 -s 4 -n 3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf -ucf radar_s3e.ucf 
+bitgen -intstyle ise -f radar_top.ut radar_top.ncd 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc radar_s3e.ucf -p xc3s500e-fg320-4 radar_top.ngc radar_top.ngd  
+map -intstyle ise -p xc3s500e-fg320-4 -cm area -ir off -pr off -c 100 -o radar_top_map.ncd radar_top.ngd radar_top.pcf 
+par -w -intstyle ise -ol high -t 1 radar_top_map.ncd radar_top.ncd radar_top.pcf 
+trce -intstyle ise -v 3 -s 4 -n 3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf -ucf radar_s3e.ucf 
+bitgen -intstyle ise -f radar_top.ut radar_top.ncd 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc radar_s3e.ucf -p xc3s500e-fg320-4 radar_top.ngc radar_top.ngd  
+map -intstyle ise -p xc3s500e-fg320-4 -cm area -ir off -pr off -c 100 -o radar_top_map.ncd radar_top.ngd radar_top.pcf 
+par -w -intstyle ise -ol high -t 1 radar_top_map.ncd radar_top.ncd radar_top.pcf 
+trce -intstyle ise -v 3 -s 4 -n 3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf -ucf radar_s3e.ucf 
+bitgen -intstyle ise -f radar_top.ut radar_top.ncd 
+xst -intstyle ise -ifn "/home/ise/Workspace_ISE/Radar/radar_top.xst" -ofn "/home/ise/Workspace_ISE/Radar/radar_top.syr" 
+ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc radar_s3e.ucf -p xc3s500e-fg320-4 radar_top.ngc radar_top.ngd  
+map -intstyle ise -p xc3s500e-fg320-4 -cm area -ir off -pr off -c 100 -o radar_top_map.ncd radar_top.ngd radar_top.pcf 
+par -w -intstyle ise -ol high -t 1 radar_top_map.ncd radar_top.ncd radar_top.pcf 
+trce -intstyle ise -v 3 -s 4 -n 3 -fastpaths -xml radar_top.twx radar_top.ncd -o radar_top.twr radar_top.pcf -ucf radar_s3e.ucf 
+bitgen -intstyle ise -f radar_top.ut radar_top.ncd 
